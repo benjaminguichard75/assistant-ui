@@ -53,5 +53,6 @@ describe("RecommendationCard", () => {
       .parentElement as HTMLElement;
     expect(actions.classList).toContain("ms-auto");
     expect(actions.parentElement?.classList).toContain("flex-wrap");
+    expect(actions.parentElement?.classList).toContain("min-h-8");
   });
 });
