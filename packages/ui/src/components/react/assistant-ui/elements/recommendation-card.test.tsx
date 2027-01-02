@@ -36,4 +36,22 @@ describe("RecommendationCard", () => {
       expect(document.activeElement).toBe(screen.getByText("Accepted"));
     },
   );
+
+  it("lets the actions wrap instead of leaving a narrow card", () => {
+    render(
+      <RecommendationCard
+        state="idle"
+        question="Apply the change?"
+        confidenceLabel="High confidence"
+        acceptedLabel="Accepted"
+      >
+        This change updates the answer.
+      </RecommendationCard>,
+    );
+
+    const actions = screen.getByRole("button", { name: "Accept" })
+      .parentElement as HTMLElement;
+    expect(actions.classList).toContain("ms-auto");
+    expect(actions.parentElement?.classList).toContain("flex-wrap");
+  });
 });

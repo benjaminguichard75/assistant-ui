@@ -57,7 +57,7 @@ export function RecommendationCard({
         {children}
       </p>
 
-      <div className="flex h-8 items-center justify-between">
+      <div className="flex min-h-8 flex-wrap items-center justify-between gap-y-2">
         {state === "idle" ? (
           <>
             <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export function RecommendationCard({
                 {confidenceLabel}
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="ms-auto flex items-center gap-2">
               <button
                 type="button"
                 onClick={onAlternatives}
