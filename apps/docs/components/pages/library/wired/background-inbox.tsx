@@ -187,8 +187,9 @@ export function WiredBackgroundInbox() {
       {run && (
         <>
           <p className="text-sm leading-relaxed">
-            Started {jobs.length} runs. They report back here while you keep
-            chatting.
+            {jobs.length === 1
+              ? "Started 1 run. It reports back here while you keep chatting."
+              : `Started ${jobs.length} runs. They report back here while you keep chatting.`}
           </p>
           <BackgroundInbox
             runs={runs}

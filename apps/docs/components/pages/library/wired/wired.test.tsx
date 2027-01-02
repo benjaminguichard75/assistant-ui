@@ -11,6 +11,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registry as publishedItems } from "../../../../../registry/src/registry";
+import { WiredBackgroundInbox } from "./background-inbox";
 import { WiredComposer } from "./composer";
 import { WiredMemoryChips } from "./memory-chips";
 import { WIRED_DEMO_COMPONENTS } from "./wired-demos";
@@ -187,5 +188,27 @@ describe("WiredMemoryChips", () => {
       "Works in a pnpm monorepo",
     ]);
     expect(screen.getByText("remembered 1")).toBeTruthy();
+  });
+});
+
+describe("WiredBackgroundInbox", () => {
+  afterEach(cleanup);
+
+  it.each([
+    [
+      "Check the broken links",
+      "Started 1 run. It reports back here while you keep chatting.",
+    ],
+    [
+      "Run the nightly checks",
+      "Started 3 runs. They report back here while you keep chatting.",
+    ],
+  ])("announces the runs started by %s", (prompt, message) => {
+    render(<WiredBackgroundInbox />);
+    const input = screen.getByRole("textbox", { name: "Message" });
+    fireEvent.change(input, { target: { value: prompt } });
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    expect(screen.getByText(message)).toBeTruthy();
   });
 });
